@@ -56,12 +56,12 @@ export default function Home() {
 
   return (
     <main>
-      <section className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <section className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight mb-1">
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight mb-0.5 sm:mb-1">
             Featured Products
           </h1>
-          <p className="text-gray-600 text-sm">
+          <p className="text-gray-600 text-xs sm:text-sm">
             {loading
               ? "Loading catalog..."
               : `Showing ${visibleProducts.length} of ${filtered.length} products`}
@@ -141,7 +141,7 @@ export default function Home() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {visibleProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

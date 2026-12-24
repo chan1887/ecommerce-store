@@ -74,7 +74,7 @@ export default function Cart() {
         {detailedItems.map(({ product, quantity }) => (
           <div
             key={product.id}
-            className="p-4 flex items-center justify-between gap-4"
+            className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
           >
             <div className="min-w-0 flex-1">
               <Link
@@ -88,40 +88,42 @@ export default function Cart() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => updateQuantity(product.id, quantity - 1)}
+                  className="w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-100"
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+                <span className="w-8 text-center text-sm font-medium">
+                  {quantity}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => updateQuantity(product.id, quantity + 1)}
+                  disabled={quantity >= product.stock}
+                  className="w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
+
+              <div className="w-20 sm:w-24 text-right font-semibold">
+                {formatPrice(product.priceCents * quantity, product.currency)}
+              </div>
+
               <button
                 type="button"
-                onClick={() => updateQuantity(product.id, quantity - 1)}
-                className="w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-100"
-                aria-label="Decrease quantity"
+                onClick={() => removeItem(product.id)}
+                className="text-sm text-red-600 hover:underline"
               >
-                −
-              </button>
-              <span className="w-8 text-center text-sm font-medium">
-                {quantity}
-              </span>
-              <button
-                type="button"
-                onClick={() => updateQuantity(product.id, quantity + 1)}
-                disabled={quantity >= product.stock}
-                className="w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
-                aria-label="Increase quantity"
-              >
-                +
+                Remove
               </button>
             </div>
-
-            <div className="w-24 text-right font-semibold">
-              {formatPrice(product.priceCents * quantity, product.currency)}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => removeItem(product.id)}
-              className="text-sm text-red-600 hover:underline"
-            >
-              Remove
-            </button>
           </div>
         ))}
       </div>

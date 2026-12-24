@@ -13,8 +13,8 @@ export default function HolidayBanner() {
             🎄
           </span>
           <span className="font-medium text-amber-200">Holiday Season</span>
-          <span className="mx-2 text-emerald-600">·</span>
-          <span className="text-emerald-100/90">
+          <span className="hidden sm:inline mx-2 text-emerald-600">·</span>
+          <span className="hidden sm:inline text-emerald-100/90">
             Complimentary gift wrapping on every order
           </span>
         </p>

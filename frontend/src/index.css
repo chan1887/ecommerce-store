@@ -4,10 +4,10 @@
 
 .snowflake {
   position: absolute;
-  top: -12px;
+  top: -14px;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(203, 213, 225, 0.45));
-  box-shadow: 0 0 6px rgba(148, 163, 184, 0.25);
+  background: radial-gradient(circle, rgba(255, 255, 255, 1) 30%, rgba(186, 230, 253, 0.7) 100%);
+  box-shadow: 0 0 8px rgba(148, 163, 184, 0.55), 0 0 2px rgba(255, 255, 255, 0.9);
   animation-name: snowfall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -15,17 +15,36 @@
 
 @keyframes snowfall {
   0% {
-    transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -14px, 0);
   }
   50% {
-    transform: translate3d(18px, 50vh, 0);
+    transform: translate3d(24px, 50vh, 0);
   }
   100% {
-    transform: translate3d(-12px, 105vh, 0);
+    transform: translate3d(-16px, 105vh, 0);
   }
 }
 
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-drop {
+  animation: menu-drop 0.2s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .snowfall-layer,
+  .animate-menu-drop {
+    animation: none;
+  }
   .snowfall-layer {
     display: none;
   }
